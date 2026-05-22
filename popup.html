@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Av.by + abw.by price helper</title>
+    <link rel="stylesheet" href="src/popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="topbar">
+        <div>
+          <h1>Av.by + Abw.by Price Helper</h1>
+          <p id="rateStatus">Курсы загружаются</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="refreshRates" class="icon-button" type="button" title="Обновить курсы" aria-label="Обновить курсы">↻</button>
+          <button id="extensionToggle" class="icon-button toggle-button" type="button" title="Выключить расширение" aria-label="Выключить расширение">●</button>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Разделы">
+        <button class="tab is-active" type="button" data-tab="site">На сайте</button>
+        <button class="tab" type="button" data-tab="converter">Конвертер</button>
+        <button class="tab" type="button" data-tab="saved">Сохраненное <span id="savedCount">0</span></button>
+      </nav>
+
+      <section id="tab-site" class="panel is-active">
+        <label class="field">
+          <span>Основная валюта, будет отображаться первой:</span>
+          <select id="primaryCurrency">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="RUB">RUB (₽)</option>
+          </select>
+        </label>
+
+        <div class="group">
+          <span class="group-title">Показывать:</span>
+          <label class="check-row">
+            <input type="checkbox" data-currency="USD" />
+            <span class="currency-name">USD</span>
+            <span class="currency-rate" data-rate-label="USD">—</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-currency="EUR" />
+            <span class="currency-name">EUR</span>
+            <span class="currency-rate" data-rate-label="EUR">—</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-currency="RUB" />
+            <span class="currency-name">RUB</span>
+            <span class="currency-rate" data-rate-label="RUB">—</span>
+          </label>
+        </div>
+
+        <button id="resetSettings" class="ghost-button" type="button">Сбросить настройки</button>
+      </section>
+
+      <section id="tab-converter" class="panel">
+        <label class="field">
+          <span>Сумма</span>
+          <input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="0" />
+        </label>
+
+        <div class="converter-grid">
+          <label class="field compact">
+            <span>Из</span>
+            <select id="fromCurrency">
+              <option value="BYN">BYN</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="RUB">RUB</option>
+            </select>
+          </label>
+          <button id="swapCurrencies" class="icon-button swap" type="button" title="Поменять валюты" aria-label="Поменять валюты">⇄</button>
+          <label class="field compact">
+            <span>В</span>
+            <select id="toCurrency">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="RUB">RUB</option>
+              <option value="BYN">BYN</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="result">
+          <span>Результат</span>
+          <strong id="converterResult">—</strong>
+        </div>
+      </section>
+
+      <section id="tab-saved" class="panel">
+        <div id="savedList" class="saved-list"></div>
+        <p id="emptySaved" class="empty">Сохраненные объявления появятся здесь.</p>
+      </section>
+
+      <footer class="support-links" aria-label="Поддержать проект">
+        <span>☕ Поддержать:</span>
+        <a href="https://ko-fi.com/vadee777" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+        <a href="https://yoomoney.ru/to/4100119535304115" target="_blank" rel="noopener noreferrer">ЮMoney</a>
+        <a href="https://vadee777.github.io/kufar-price-helper/" target="_blank" rel="noopener noreferrer">Git</a>
+      </footer>
+    </main>
+
+    <script src="src/shared.js"></script>
+    <script src="src/popup.js"></script>
+  </body>
+</html>

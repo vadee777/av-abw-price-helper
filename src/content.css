@@ -1,0 +1,124 @@
+.ph-price-helper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: 3px 0 0;
+  position: relative;
+  z-index: auto;
+  color-scheme: light dark;
+  font: 500 12px/1.35 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+.ph-price-helper-row {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  margin-top: 3px;
+  position: relative;
+  z-index: auto;
+}
+
+.ph-price-helper-row--inline {
+  display: inline-flex;
+  margin: 0 0 0 8px;
+  vertical-align: baseline;
+}
+
+.ph-price-helper--inline {
+  display: inline-flex;
+  margin: 0 0 0 8px;
+}
+
+.ph-av-home-card {
+  position: relative !important;
+  padding-bottom: 50px !important;
+}
+
+.ph-av-home-card > .ph-price-helper-row--av-home {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 16px;
+  z-index: 2;
+  margin: 0;
+}
+
+.ph-av-home-card > .ph-price-helper-row--av-home .ph-price-helper {
+  max-width: 100%;
+  margin: 0;
+}
+
+.ph-av-home-card > .ph-price-helper-row--av-home .ph-price-helper__chip {
+  max-width: 100%;
+}
+
+.ph-price-helper__chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: min(100%, 420px);
+  padding: 3px 7px;
+  border: 1px solid rgba(125, 134, 148, 0.22);
+  border-radius: 8px;
+  background: rgba(245, 247, 250, 0.82);
+  color: #596170;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(8px);
+}
+
+.ph-price-helper__save {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  position: relative;
+  z-index: auto;
+  padding: 0;
+  border: 1px solid rgba(125, 134, 148, 0.22);
+  border-radius: 8px;
+  background: rgba(245, 247, 250, 0.82);
+  color: #778092;
+  cursor: pointer;
+  font: 16px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.ph-price-helper__save:hover {
+  border-color: rgba(60, 125, 255, 0.38);
+  color: #2f6fed;
+  transform: translateY(-1px);
+}
+
+.ph-price-helper__save.is-saved {
+  border-color: rgba(245, 158, 11, 0.38);
+  color: #d97706;
+}
+
+.ph-price-helper__save[aria-busy="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ph-price-helper__chip,
+  .ph-price-helper__save {
+    border-color: rgba(170, 180, 196, 0.22);
+    background: rgba(28, 32, 39, 0.72);
+    color: #b8c0cf;
+  }
+
+  .ph-price-helper__save:hover {
+    border-color: rgba(95, 155, 255, 0.45);
+    color: #8bb8ff;
+  }
+
+  .ph-price-helper__save.is-saved {
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fbbf24;
+  }
+}

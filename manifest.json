@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Av.by + abw.by price helper (USD/EUR/RUB)",
+  "description": "Показывает удобную ориентировочную цену авто в USD, EUR и RUB на av.by и abw.by, а также хранит локальное избранное.",
+  "version": "1.0.0",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Av.by + abw.by price helper",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://av.by/*",
+        "https://*.av.by/*",
+        "https://abw.by/*",
+        "https://*.abw.by/*"
+      ],
+      "css": ["src/content.css"],
+      "js": ["src/shared.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://api.nbrb.by/*",
+    "https://www.nbrb.by/*",
+    "https://av.by/*",
+    "https://*.av.by/*",
+    "https://abw.by/*",
+    "https://*.abw.by/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"]
+}
